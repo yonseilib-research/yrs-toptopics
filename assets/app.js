@@ -295,7 +295,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207f" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207f" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207g" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207g" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -350,7 +350,7 @@
       ['subjects', '학문분야별 발행현황', `
         <p>Topic Cluster "${esc(d.title)}"(${d.tc}) 관련 논문의 주요 주제 분야는 <b>${esc(top.name)}</b> 분야가 전체 논문의 ${n1(top.share)}%를 차지하여 가장 높은 것으로 나타났으며, 논문 수는 ${n0(top.output)}편이고, 인용 수는 ${n0(top.citations)}건, FWCI는 ${n2(top.fwci)}${pp(n2(top.fwci), '으로', '로')} ${vsWorld(top.fwci)} 나타났습니다.
         그다음으로 높게 나타난 주제 분야는 ${next.map(s => `${esc(s.name)}(${n1(s.share)}%)`).join(', ')} 등의 순으로 확인되었으며, 자세한 사항은 아래 표를 참고해주시기 바랍니다.</p>
-        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음) · 조각에 마우스를 올리면 상세 수치</div></figure>
+        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음)</div></figure>
         <h3>주제분야별 논문 수, 인용 수, FWCI</h3>
         ${table([
           { h: '순위', cls: 'c', v: r => r._i }, { h: '주제분야', v: r => r.name },
@@ -543,8 +543,7 @@
         </div>
         <h3 class="sub-h" id="y-topics">Topics at Home Institution</h3>
         <p>최근 5년간(${P}) 연세대학교의 논문을 분석한 결과, ${tcq}에 속한 토픽 중 "<b>${esc(t[0].name)}(${esc(t[0].id)})</b>" 관련 연구가 총 ${n0(t[0].output)}건으로 가장 많았으며, 이어서 ${lead.slice(1).map(x => `"${esc(x.name)}(${esc(x.id)})"`).join(', ')} 순으로 활발한 연구가 이루어지고 있음을 확인하였습니다.</p>
-        ${table(topicCols, idx(t))}
-        <p class="note">* 논문 수 4건 이상인 토픽만 표시했습니다.</p>`]);
+        ${table(topicCols, idx(t))}`]);
     }
     return out;
   }
