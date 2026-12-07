@@ -295,7 +295,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207d" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207d" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207e" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207e" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -338,6 +338,7 @@
           { k: '국제협력 논문 수', v: n0(w.intlCollab), s: w.intlCollabPct != null ? `전체의 ${n1(w.intlCollabPct)}%` : '' },
           { k: 'Topic PP', v: w.pp != null ? Number(w.pp).toFixed(3) : '–', s: 'Prominence Percentile' }
         ])}
+        <p class="note">* Topic Prominence Percentile: 각 Topic에 대한 영향력 지수를 나타내는 지표이며, 100%에 가까울수록 지속적으로 발전 가능한 분야로 판단함.</p>
         <p>최근 5년간(${P}) 전세계에서 Topic Cluster "${esc(d.title)}"(${d.tc}) 관련하여 발행한 논문은 총 <strong class="hl">${n0(w.output)}건</strong>이며, FWCI는 <strong class="hl">${n2(w.fwci)}</strong>, 인용수는 <strong class="hl">${n0(w.citations)}건</strong>으로 나타났습니다.
         또한 ${d.tc}의 논문 중 상위 10% 인용된 논문은 ${n1(w.top10Pct)}%로 나타났으며, 상위 25% 저널에 게재된 논문의 비율은 ${n1(w.topJournal25Pct)}%로 나타났습니다.</p>
         <div class="charts2">
@@ -345,8 +346,7 @@
           <p>최근 5년간(${P}) ${tcq}${pp(d.tc, '과', '와')} 관련한 전세계 연구논문 수는 ${trendText(w.outputByYear)}, 연도별 논문 수는 위와 같습니다.</p>
           <figure class="chart" id="w-fwci"><figcaption>연도별 FWCI</figcaption><div class="sub">점선 = 전세계 평균(1)</div></figure>
           <p>최근 5년간(${P}) ${tcq} 관련한 전세계 FWCI는 ${n2(w.fwci)}이며, 연도별 FWCI는 위 표와 같습니다.</p>
-        </div>
-        <p class="note">* Topic Prominence Percentile: 각 Topic에 대한 영향력 지수를 나타내는 지표이며, 100%에 가까울수록 지속적으로 발전 가능한 분야로 판단함.</p>`],
+        </div>`],
       ['subjects', '학문분야별 발행현황', `
         <p>Topic Cluster "${esc(d.title)}"(${d.tc}) 관련 논문의 주요 주제 분야는 <b>${esc(top.name)}</b> 분야가 전체 논문의 ${n1(top.share)}%를 차지하여 가장 높은 것으로 나타났으며, 논문 수는 ${n0(top.output)}편이고, 인용 수는 ${n0(top.citations)}건, FWCI는 ${n2(top.fwci)}${pp(n2(top.fwci), '으로', '로')} ${vsWorld(top.fwci)} 나타났습니다.
         그다음으로 높게 나타난 주제 분야는 ${next.map(s => `${esc(s.name)}(${n1(s.share)}%)`).join(', ')} 등의 순으로 확인되었으며, 자세한 사항은 아래 표를 참고해주시기 바랍니다.</p>
