@@ -123,7 +123,7 @@
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const all = series.flatMap(s => s.values).concat(ref != null ? [ref] : []);
     if (step) yMin = Math.min(yMin, Math.floor(Math.min(...all) / step) * step);   // 값이 yMin보다 작으면 축을 아래로 넓힘
-    const max = step ? Math.max(yMax ?? yMin + step * 2, Math.ceil(Math.max(...all) / step) * step) : niceMax(Math.max(...all) * 1.08);   // FWCI: 1~5 고정(값이 5를 넘으면 위로 넓힘), 눈금 1 단위
+    const max = step ? Math.max(yMax ?? yMin + step * 2, Math.ceil(Math.max(...all) / step) * step) : niceMax(Math.max(...all) * 1.08);   // FWCI: 0~5 고정(값이 5를 넘으면 위로 넓힘), 눈금 1 단위
     const nT = step ? Math.round((max - yMin) / step) : 4;
     const X = i => m.l + iw * (i + 0.5) / labels.length;   // 연도마다 같은 폭의 칸 가운데 → 양 끝 값이 축 끝에 붙지 않음(막대 차트와 같은 위치)
     const Y = v => m.t + ih - ih * (v - yMin) / (max - yMin);
@@ -295,7 +295,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207b" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207b" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207c" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207c" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -425,7 +425,7 @@
   function mountWorld(d) {
     const w = d.world, L = d.years.map(String);
     columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수', W: 640, H: 280 });
-    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMin: 1, yMax: 5 });
+    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMax: 5 });
     donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율', N: w.donutTop || 12 });   // 호마다 도넛에 따로 보일 분야 수(나머지는 Other)
     setupPaperList(d);
     const jq = w.journalQuartiles || {};
@@ -551,7 +551,7 @@
     for (const [p, e] of [['k', d.korea], ['y', d.yonsei]]) {
       if (!e) continue;
       columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수', W: 640, H: 280 });
-      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMin: 1, yMax: 5 });
+      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMax: 5 });
     }
     setupEntityLists(d);
   }
