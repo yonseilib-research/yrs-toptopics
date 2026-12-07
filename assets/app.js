@@ -118,11 +118,12 @@
   }
 
   // multi-series lines with crosshair (FWCI, journal quartiles)
-  function lineChart(host, { labels, series, fmt = n2, ref = null, refLabel = '', yMin = 0, name, W = 400, H = 240, labelSeries = null, step = null }) {
+  function lineChart(host, { labels, series, fmt = n2, ref = null, refLabel = '', yMin = 0, name, W = 400, H = 240, labelSeries = null, step = null, yMax = null }) {
     const m = { t: 20, r: 54, b: 28, l: 52 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const all = series.flatMap(s => s.values).concat(ref != null ? [ref] : []);
-    const max = step ? Math.max(step * 2, Math.ceil(Math.max(...all) * 1.08 / step) * step) : niceMax(Math.max(...all) * 1.08);   // step: 눈금 간격 고정(FWCI 1 → 평균 1이 눈금에 옴)
+    if (step) yMin = Math.min(yMin, Math.floor(Math.min(...all) / step) * step);   // 값이 yMin보다 작으면 축을 아래로 넓힘
+    const max = step ? Math.max(yMax ?? yMin + step * 2, Math.ceil(Math.max(...all) / step) * step) : niceMax(Math.max(...all) * 1.08);   // FWCI: 1~5 고정(값이 5를 넘으면 위로 넓힘), 눈금 1 단위
     const nT = step ? Math.round((max - yMin) / step) : 4;
     const X = i => m.l + iw * (i + 0.5) / labels.length;   // 연도마다 같은 폭의 칸 가운데 → 양 끝 값이 축 끝에 붙지 않음(막대 차트와 같은 위치)
     const Y = v => m.t + ih - ih * (v - yMin) / (max - yMin);
@@ -142,12 +143,12 @@
       s.values.forEach((v, i) => svgEl('circle', { cx: X(i), cy: Y(v), r: 4, fill: s.color, stroke: 'var(--surface)', 'stroke-width': 2 }, svg));
     });
     if (series.length > 1) {   // end labels, pushed apart so they never overlap
-      const last = labels.length - 1, gap = 15;
+      const last = labels.length - 1, gap = 17;
       const ends = series.map(s => ({ name: s.name, y: Y(s.values[last]) })).sort((a, b) => a.y - b.y);
       for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) ends[i].y = ends[i - 1].y + gap;
       const over = ends[ends.length - 1].y - (m.t + ih);
       if (over > 0) ends.forEach(e => e.y -= over);
-      ends.forEach(e => { const t = svgEl('text', { x: X(last) + 10, y: e.y + 4, class: 'val' }, svg); t.textContent = e.name; });
+      ends.forEach(e => { const t = svgEl('text', { x: X(last) + (labelSeries ? 34 : 10), y: e.y + 4, class: 'val' }, svg); t.textContent = e.name; });
     }
     // labels on the single-series line: every year
     if (labelSeries) {   // value labels above one named series (e.g. Q1)
@@ -294,7 +295,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207a" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207a" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207b" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207b" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -357,7 +358,7 @@
         ], idx(w.subjects))}
         <p class="note">논문 수를 누르면 해당 분야의 FWCI 상위 논문 목록이 열리며, 논문 제목을 누르면 Scopus 상세 페이지로 이동합니다.</p>
         <p class="note">학문 분류는 논문이 게재된 학술지가 속한 주제분야(ASJC)에 따른 것으로, 하나의 학술지는 다수의 주제분야에 동시에 소속될 수 있음.</p>`],
-      ['quartile', '학술지 등급별 논문 수 (Q1–Q4)', `
+      ['quartile', '학술지 등급별 논문 수', `
         <p>CiteScore 백분위 기준으로 학술지를 4등급(Q1 상위 25% ~ Q4 하위 25%)으로 나누어 연도별 게재 논문 수를 비교하였습니다. ${jq.Q1 ? `${d.period.to}년 Q1 학술지 게재 논문은 ${n0(jq.Q1[jq.Q1.length - 1])}편으로, ${d.period.from}년(${n0(jq.Q1[0])}편) 대비 ${n1((jq.Q1[jq.Q1.length - 1] / jq.Q1[0] - 1) * 100)}% 증가하였습니다.` : ''}</p>
         <figure class="chart" id="w-jq"><figcaption>학술지 등급별 연도별 논문 수</figcaption><div class="sub">CiteScore Quartile 정보가 있는 논문만 집계</div></figure>`],
       ['sources', 'Scopus Sources', `
@@ -424,7 +425,7 @@
   function mountWorld(d) {
     const w = d.world, L = d.years.map(String);
     columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수', W: 640, H: 280 });
-    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1 });
+    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMin: 1, yMax: 5 });
     donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율', N: w.donutTop || 12 });   // 호마다 도넛에 따로 보일 분야 수(나머지는 Other)
     setupPaperList(d);
     const jq = w.journalQuartiles || {};
@@ -550,7 +551,7 @@
     for (const [p, e] of [['k', d.korea], ['y', d.yonsei]]) {
       if (!e) continue;
       columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수', W: 640, H: 280 });
-      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1 });
+      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMin: 1, yMax: 5 });
     }
     setupEntityLists(d);
   }
