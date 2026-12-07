@@ -19,6 +19,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 800px; height: 1455px; overflow: hidden; background: #fff; }
   body { font-family: var(--gm); color: #111; word-break: keep-all; position: relative; }
+  body::after { content: ''; position: absolute; inset: 0; border: 1px solid #555; pointer-events: none; z-index: 99; }
   .abs { position: absolute; }
 
   /* 상단 '연구지원 서비스' 바 (호 #4 원본 포스터와 같게) */
@@ -28,12 +29,12 @@
 
   /* 배너 */
   .banner { position: absolute; top: 60px; left: 0; right: 0; height: 196px; background: var(--green); }
-  .banner .il { position: absolute; left: 40px; top: 8px; height: 180px; }
+  .banner .il { position: absolute; left: 16px; top: 26px; height: 148px; }
   .banner .logo { position: absolute; right: 16px; top: 8px; width: 120px; }
-  .banner .txt { position: absolute; left: 204px; top: 28px; right: 30px; }
-  .banner .k { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
-  .banner h1 { font-size: 34px; line-height: 1.14; font-weight: 700; letter-spacing: -0.035em; margin-top: 8px; }
-  .banner .tc { font-size: 20px; font-weight: 700; margin-top: 6px; letter-spacing: -0.02em; }
+  .banner .txt { position: absolute; left: 176px; top: 40px; right: 30px; }
+  .banner .k { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
+  .banner h1 { font-size: 29px; line-height: 1.14; font-weight: 700; letter-spacing: -0.035em; margin-top: 8px; }
+  .banner .tc { font-size: 17px; font-weight: 700; margin-top: 6px; letter-spacing: -0.02em; }
 
   /* 소개 */
   .intro { position: absolute; top: 276px; left: 36px; right: 40px; font-size: 16.3px; font-weight: 500; line-height: 1.6; letter-spacing: -0.035em; }
@@ -286,7 +287,7 @@
   await document.fonts.ready;
   /* 긴 제목·토픽명은 칸에 맞게 글자 크기를 줄임 */
   const h1 = $('title'), lh = () => parseFloat(getComputedStyle(h1).fontSize) * 1.14;
-  for (let fs = 34; fs > 24 && h1.offsetHeight > lh() * 2 + 2; fs -= 1) h1.style.fontSize = fs - 1 + 'px';
+  for (let fs = 29; fs > 22 && h1.offsetHeight > lh() * 2 + 2; fs -= 1) h1.style.fontSize = fs - 1 + 'px';
   const fit = (el, max, min) => { for (let fs = max; fs > min && el.scrollWidth > el.clientWidth + 1; fs -= 0.5) el.style.fontSize = fs - 0.5 + 'px'; };
   fit($('topicLine'), 18, 12);
   document.querySelectorAll('.t5 td.l').forEach(td => fit(td, 16, 11));
