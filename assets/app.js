@@ -295,7 +295,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207c" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207c" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207d" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207d" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -303,7 +303,7 @@
         <p>토픽 클러스터는 토픽을 생성하는 알고리즘과 동일한 직접 인용 알고리즘을 사용하여 형성됩니다. 토픽 간 인용 링크의 강도가 임계값에 도달하면 토픽 클러스터가 형성됩니다. 토픽 클러스터는 유사한 연구 관심을 가진 토픽을 더 광범위한 상위 수준의 연구 영역으로 집계한 것입니다. 이러한 토픽 클러스터는 더 구체적이거나 틈새 기저 토픽을 파고들기 전에 국가, 기관(또는 그룹) 또는 연구자(또는 그룹)이 수행하는 연구에 대해 더 폭넓게 이해하는 데 사용할 수 있습니다.</p>
         <p>94,000개의 각 토픽은 1,500개의 토픽 클러스터 중 하나에 매치되었습니다. 토픽과 마찬가지로 연구자 또는 기관은 여러 토픽 클러스터에 기여할 수 있지만 토픽은 하나의 토픽 클러스터에만 속할 수 있고 출판은 하나의 토픽(및 따라서 하나의 토픽 클러스터)에만 속할 수 있습니다.</p>
         <p>더 자세한 사항은 <a href="https://www.elsevier.com/ko-kr/products/scival/overview/topics" target="_blank" rel="noopener">Elsevier SciVal Topics 안내</a>를 참고해주시기 바랍니다.</p>
-        <figure class="wheel"><img src="${ROOT}assets/scival-topics-wheel.jpg" alt="SciVal Topics wheel: 주제 분야별 색으로 나눈 토픽 클러스터 원형 지도" loading="lazy"><figcaption>출처: <a href="https://www.elsevier.com/ko-kr/products/scival/overview/topics" target="_blank" rel="noopener">Elsevier SciVal Topics</a></figcaption></figure>`],
+        <figure class="wheel"><img src="${ROOT}assets/scival-topics-wheel.jpg" alt="SciVal Topics wheel: 주제 분야별 색으로 나눈 토픽 클러스터 원형 지도" loading="lazy"><figcaption>* 출처: <a href="https://www.elsevier.com/ko-kr/products/scival/overview/topics" target="_blank" rel="noopener">Elsevier SciVal Topics</a></figcaption></figure>`],
       ['metrics', '주요 지표 소개', `
         <h3>FWCI</h3>
         <p>동일한 출판연도, 주제 분야, 논문 유형에 따라 인용 수를 정규화한 인용 영향력 지수. 개별 논문의 영향력 평가 지수로 해당 논문이 속한 주제 분야, 논문 타입, 발표 연도에 따른 전 세계 평균 대비 피인용 비율을 산출한 값을 의미합니다. FWCI의 전 세계 평균은 1이며, FWCI가 1보다 크면 평균보다 높은 인용을, 1보다 작으면 평균 이하의 인용을 받은 것으로 해석됩니다. 예를 들어 FWCI가 1.20이면, 전 세계 평균보다 20% 더 많이 인용된 것을 의미합니다.</p>
@@ -342,22 +342,22 @@
         또한 ${d.tc}의 논문 중 상위 10% 인용된 논문은 ${n1(w.top10Pct)}%로 나타났으며, 상위 25% 저널에 게재된 논문의 비율은 ${n1(w.topJournal25Pct)}%로 나타났습니다.</p>
         <div class="charts2">
           <figure class="chart" id="w-out"><figcaption>연도별 논문 수</figcaption><div class="sub">전세계, ${P}</div></figure>
+          <p>최근 5년간(${P}) ${tcq}${pp(d.tc, '과', '와')} 관련한 전세계 연구논문 수는 ${trendText(w.outputByYear)}, 연도별 논문 수는 위와 같습니다.</p>
           <figure class="chart" id="w-fwci"><figcaption>연도별 FWCI</figcaption><div class="sub">점선 = 전세계 평균(1)</div></figure>
+          <p>최근 5년간(${P}) ${tcq} 관련한 전세계 FWCI는 ${n2(w.fwci)}이며, 연도별 FWCI는 위 표와 같습니다.</p>
         </div>
-        <p>최근 5년간(${P}) ${tcq}${pp(d.tc, '과', '와')} 관련한 전세계 연구논문 수는 ${trendText(w.outputByYear)}, 전세계 FWCI는 ${n2(w.fwci)}${pp(n2(w.fwci), '으로', '로')} ${vsWorld(w.fwci)} 나타나고 있습니다.</p>
         <p class="note">* Topic Prominence Percentile: 각 Topic에 대한 영향력 지수를 나타내는 지표이며, 100%에 가까울수록 지속적으로 발전 가능한 분야로 판단함.</p>`],
       ['subjects', '학문분야별 발행현황', `
         <p>Topic Cluster "${esc(d.title)}"(${d.tc}) 관련 논문의 주요 주제 분야는 <b>${esc(top.name)}</b> 분야가 전체 논문의 ${n1(top.share)}%를 차지하여 가장 높은 것으로 나타났으며, 논문 수는 ${n0(top.output)}편이고, 인용 수는 ${n0(top.citations)}건, FWCI는 ${n2(top.fwci)}${pp(n2(top.fwci), '으로', '로')} ${vsWorld(top.fwci)} 나타났습니다.
         그다음으로 높게 나타난 주제 분야는 ${next.map(s => `${esc(s.name)}(${n1(s.share)}%)`).join(', ')} 등의 순으로 확인되었으며, 자세한 사항은 아래 표를 참고해주시기 바랍니다.</p>
-        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율 (상위 ${w.donutTop || 12}개 분야)</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음) · 조각에 마우스를 올리면 상세 수치</div></figure>
+        <figure class="chart" id="w-subj"><figcaption>학문분야별 논문 비율</figcaption><div class="sub">괄호 안 = 전체 논문 수 대비 비율 (한 논문이 여러 분야에 속할 수 있어 합계는 100%를 넘음) · 조각에 마우스를 올리면 상세 수치</div></figure>
         <h3>주제분야별 논문 수, 인용 수, FWCI</h3>
         ${table([
           { h: '순위', cls: 'c', v: r => r._i }, { h: '주제분야', v: r => r.name },
           { h: '논문 수', cls: 'r', html: r => `<button type="button" class="plink" data-field="${esc(r.name)}" title="${esc(r.name)} 주요 논문 보기">${n0(r.output)}</button>` }, { h: '비율', cls: 'r', v: r => n1(r.share) + '%' },
           { h: '인용 수', cls: 'r', v: r => n0(r.citations) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }
         ], idx(w.subjects))}
-        <p class="note">논문 수를 누르면 해당 분야의 FWCI 상위 논문 목록이 열리며, 논문 제목을 누르면 Scopus 상세 페이지로 이동합니다.</p>
-        <p class="note">학문 분류는 논문이 게재된 학술지가 속한 주제분야(ASJC)에 따른 것으로, 하나의 학술지는 다수의 주제분야에 동시에 소속될 수 있음.</p>`],
+        <p class="note">* 학문 분류는 논문이 게재된 학술지가 속한 주제분야(ASJC)에 따른 것으로, 하나의 학술지는 다수의 주제분야에 동시에 소속될 수 있음.</p>`],
       ['quartile', '학술지 등급별 논문 수', `
         <p>CiteScore 백분위 기준으로 학술지를 4등급(Q1 상위 25% ~ Q4 하위 25%)으로 나누어 연도별 게재 논문 수를 비교하였습니다. ${jq.Q1 ? `${d.period.to}년 Q1 학술지 게재 논문은 ${n0(jq.Q1[jq.Q1.length - 1])}편으로, ${d.period.from}년(${n0(jq.Q1[0])}편) 대비 ${n1((jq.Q1[jq.Q1.length - 1] / jq.Q1[0] - 1) * 100)}% 증가하였습니다.` : ''}</p>
         <figure class="chart" id="w-jq"><figcaption>학술지 등급별 연도별 논문 수</figcaption><div class="sub">CiteScore Quartile 정보가 있는 논문만 집계</div></figure>`],
@@ -368,7 +368,7 @@
           { h: '순위', cls: 'c', v: r => r._i }, { h: '저널명', html: r => (r.id ? `<a href="https://www.scopus.com/sourceid/${encodeURIComponent(r.id)}" target="_blank" rel="noopener" title="Scopus에서 저널 정보 보기">${esc(r.name)}</a>` : esc(r.name)) + (r.oa ? ' <span class="oa" title="오픈액세스 저널 (Scopus 기준)">OA</span>' : '') }, { h: '유형', v: r => r.type },
           { h: '논문 수', cls: 'r', v: r => n0(r.output) }, { h: '인용 수', cls: 'r', v: r => n0(r.citations) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }
         ], idx(w.sources))}
-        ${w.sources.some(s => s.oa) ? `<p class="note">OA = 오픈액세스 저널(Scopus 기준). 투고 전에는 Scopus 저널 페이지에서 최신 정보를 확인하세요.</p>` : ''}`],
+        ${w.sources.some(s => s.oa) ? `<p class="note">* OA = 오픈액세스 저널(Scopus 기준). 투고 전에는 Scopus 저널 페이지에서 최신 정보를 확인하세요.</p>` : ''}`],
       ['countries', '국가별 연구성과', `
         <p>${tcq} 관련하여 가장 활발한 연구가 진행되고 있는 국가는 <b>${ko(c[0].name)}</b>${pp(ko(c[0].name), '으로', '로')} 확인되었으며, 논문 수는 총 ${n0(c[0].output)}건으로 가장 많았고, 그다음으로는 ${c.slice(1, 4).map(x => ko(x.name)).join(', ')} 순으로 높게 나타난 것을 확인하였습니다.
         ${kr ? `한국의 경우 <strong class="hl">${kr.rank}번째</strong>로 논문 수가 많은 국가로 확인되었으며, 논문 수는 총 ${n0(kr.output)}건, FWCI는 ${n2(kr.fwci)}로 나타났습니다.` : ''}</p>
@@ -376,7 +376,7 @@
           { h: '순위', cls: 'c', v: r => r.rank }, { h: '국가', v: r => ko(r.name) },
           { h: '논문 수', cls: 'r', v: r => n0(r.output) }, { h: 'FWCI', cls: 'r', v: r => n2(r.fwci) }, { h: '인용 수', cls: 'r', v: r => n0(r.citations) }
         ], c.slice(0, 10).concat(kr && kr.rank > 10 ? [kr] : []), { rowClass: r => r.name === 'South Korea' ? 'hl' : '' })}
-        <p class="note">논문 수 기준 상위 10개국${kr && kr.rank > 10 ? '과 한국' : ''}. 국가는 저자 소속 기관 기준으로 집계됩니다.</p>`],
+        <p class="note">* 논문 수 기준 상위 10개국${kr && kr.rank > 10 ? '과 한국' : ''}. 국가는 저자 소속 기관 기준으로 집계됩니다.</p>`],
       ['topics', 'Topics in this Topic Cluster', `
         <p>${tcq}에는 총 <b>${n0(w.topicCount)}개</b>의 토픽이 포함되어 있으며, 그 중에서 논문 수 기준 상위 ${w.topics.length}개 토픽을 리스트업하였습니다.
         ${n0(w.topicCount)}개의 토픽 중에서 "<b>${esc(t0.name)}</b>" 토픽의 논문수가 ${n0(t0.output)}건으로 가장 많았으며 FWCI는 ${n2(t0.fwci)}, PP는 ${Number(t0.pp).toFixed(3)}로 나타났습니다. 그 다음으로는 ${w.topics.slice(1, 3).map(t => `"${esc(t.name)}" 토픽 논문 수가 ${n0(t.output)}건`).join(', ')}으로 높게 나타났습니다.</p>
@@ -388,7 +388,7 @@
         <div class="kwc" id="w-kwc"></div>
         <div class="kwc-legend" aria-hidden="true"><span><i style="font-size:11px">A</i><i style="font-size:15px">A</i><i style="font-size:20px">A</i> 관련성</span><span class="sep">|</span><span>감소 <i class="g0">A</i> <i class="g1">A</i><i class="g2">A</i><i class="g3">A</i> 증가 (${d.period.to} vs. ${d.period.from})</span></div>
         <div class="cloud" id="w-keys"></div>
-        <p class="note">수치: ${P} 기간 해당 키워드 논문 수 증가율(%)</p>`]
+        <p class="note">* 수치: ${P} 기간 해당 키워드 논문 수 증가율(%)</p>`]
     ];
   }
   // 학문분야 표의 논문 수 → 해당 분야 FWCI 상위 논문 목록(data/issue-NN-papers.json, tools/extract-papers.ps1로 생성)
@@ -416,7 +416,7 @@
       dlg.innerHTML = `<div class="head"><div><h3>${esc(name)}</h3><p>전체 ${n0(total)}편 중 FWCI 상위 ${f.papers.length}편 · ${d.period.from}–${d.period.to}</p></div><button type="button" class="x" aria-label="닫기">×</button></div>
         <ol>${f.papers.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
           <div class="meta">${esc(x.a)} · <i>${esc(x.s)}</i> · ${x.y} · ${esc(x.k)} · <b>FWCI ${n2(x.f)}</b></div></li>`).join('')}</ol>
-        <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 한 논문이 여러 분야에 속할 수 있습니다.</p>`;
+        <p class="note">* 제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 한 논문이 여러 분야에 속할 수 있습니다.</p>`;
       dlg.showModal();
       dlg.scrollTop = 0;
     });
@@ -508,14 +508,15 @@
         <p>최근 5년간(${P}) 대한민국에서 Topic Cluster "${esc(d.title)}"(${d.tc}) 관련하여 발행한 논문은 총 <strong class="hl">${n0(k.output)}건</strong>이며, FWCI는 <strong class="hl">${n2(k.fwci)}</strong>, 인용 수는 <strong class="hl">${n0(k.citations)}건</strong>으로 나타났습니다.</p>
         <div class="charts2">
           <figure class="chart" id="k-out"><figcaption>연도별 논문 수</figcaption><div class="sub">대한민국, ${P}</div></figure>
+          <p>최근 5년간(${P}) ${tcq}${pp(d.tc, '과', '와')} 관련한 대한민국의 연구논문 수는 ${trendText(k.outputByYear)}, 연도별 논문 수는 위와 같습니다.</p>
           <figure class="chart" id="k-fwci"><figcaption>연도별 FWCI</figcaption><div class="sub">점선 = 전세계 평균(1)</div></figure>
+          <p>최근 5년간(${P}) ${tcq} 관련한 대한민국의 FWCI는 ${n2(k.fwci)}이며, 연도별 FWCI는 위 표와 같습니다.</p>
         </div>
-        <p>${tcq}${pp(d.tc, '과', '와')} 관련한 대한민국의 총 논문 수는 ${n0(k.output)}편이며, 연도별 논문 수는 ${trendText(k.outputByYear)}, FWCI는 ${n2(k.fwci)}${pp(n2(k.fwci), '으로', '로')} ${vsWorld(k.fwci)} 나타나고 있습니다.</p>
         <h3 class="sub-h" id="k-topics">국내 상위 TOPIC</h3>
         <p>${tcq} 관련하여 국내에서 활발하게 연구가 진행된 상위 ${t.length}개의 토픽 리스트입니다.
         ${t.length > 1 ? `${d.tc}에 포함되는 여러 토픽 중에서, "<b>${esc(t[0].name)}</b>" 토픽에 해당하는 논문 수가 ${n0(t[0].output)}건으로 가장 많았으며, 그 다음으로는 "${esc(t[1].name)}" 토픽이 논문 수 ${n0(t[1].output)}건으로 높게 나타났습니다.` : ''}</p>
         ${table(topicCols, idx(t))}
-        <p class="note">PP는 해당 토픽의 전세계 Prominence Percentile입니다.</p>`]);
+        <p class="note">* PP는 해당 토픽의 전세계 Prominence Percentile입니다.</p>`]);
     }
     if (y) {
       const t = (y.topics || []).filter(x => x.output >= 4);   // 3건 이하 토픽은 제외
@@ -535,14 +536,14 @@
         <p>최근 5년간(${P}) 연세대학교에서 Topic Cluster "${esc(d.title)}"(${d.tc}) 관련하여 발행한 논문은 총 <strong class="hl">${n0(y.output)}건</strong>이며, FWCI는 <strong class="hl">${n2(y.fwci)}</strong>, 인용수는 <strong class="hl">${n0(y.citations)}건</strong>으로 나타났습니다.</p>
         <div class="charts2">
           <figure class="chart" id="y-out"><figcaption>연도별 논문 수</figcaption><div class="sub">연세대학교, ${P}</div></figure>
+          <p>최근 5년간(${P}) ${tcq}${pp(d.tc, '과', '와')} 관련한 연세대학교의 연구논문 수는 ${trendText(y.outputByYear)}${dt.length ? `, ${n0(y.output)}편의 논문은 ${dt.map(([a, b]) => `${esc(a)} ${n0(b)}건`).join(', ')}으로 이루어져 있으며` : ''}, 연도별 논문 수는 위와 같습니다.</p>
           <figure class="chart" id="y-fwci"><figcaption>연도별 FWCI</figcaption><div class="sub">점선 = 전세계 평균(1)</div></figure>
+          <p>최근 5년간(${P}) ${tcq} 관련한 연세대학교의 FWCI는 ${n2(y.fwci)}이며, 연도별 FWCI는 위 표와 같습니다.</p>
         </div>
-        <p>연세대학교의 총 논문 수는 ${n0(y.output)}편이며, 연도별 논문 수는 ${trendText(y.outputByYear)}${dt.length ? `, ${n0(y.output)}편의 논문은 ${dt.map(([a, b]) => `${esc(a)} ${n0(b)}건`).join(', ')}으로 이루어져 있습니다` : ''}.
-        연세대학교의 FWCI는 ${n2(y.fwci)}${pp(n2(y.fwci), '으로', '로')} ${vsWorld(y.fwci)} 나타나고 있습니다.</p>
         <h3 class="sub-h" id="y-topics">Topics at Home Institution</h3>
         <p>최근 5년간(${P}) 연세대학교의 논문을 분석한 결과, ${tcq}에 속한 토픽 중 "<b>${esc(t[0].name)}(${esc(t[0].id)})</b>" 관련 연구가 총 ${n0(t[0].output)}건으로 가장 많았으며, 이어서 ${lead.slice(1).map(x => `"${esc(x.name)}(${esc(x.id)})"`).join(', ')} 순으로 활발한 연구가 이루어지고 있음을 확인하였습니다.</p>
         ${table(topicCols, idx(t))}
-        <p class="note">논문 수 4건 이상인 토픽만 표시했습니다.</p>`]);
+        <p class="note">* 논문 수 4건 이상인 토픽만 표시했습니다.</p>`]);
     }
     return out;
   }
@@ -601,7 +602,7 @@
         <ol start="${from + 1}">${shown.map(x => `<li><a href="https://www.scopus.com/record/display.uri?eid=${encodeURIComponent(x.e)}&origin=resultslist" target="_blank" rel="noopener">${esc(x.t)}</a>
           <div class="meta">${esc(x.a)} · <i>${esc(x.s)}</i> · ${x.y} · ${esc(x.k)} · <b>FWCI ${n2(x.f)}</b> · 인용 ${n0(x.c)}</div></li>`).join('')}</ol>
         ${pager(page, pages)}
-        <p class="note">제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 저자는 앞 3명까지 표시합니다.</p>`;
+        <p class="note">* 제목을 누르면 Scopus 상세 페이지가 새 창으로 열립니다(학교 네트워크 또는 Scopus 로그인 필요). 저자는 앞 3명까지 표시합니다.</p>`;
       dlg.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => { render(ent, p, b.dataset.sort, 1); dlg.scrollTop = 0; dlg.querySelector(`[data-sort="${b.dataset.sort}"]`).focus(); }));
       dlg.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { render(ent, p, key, +b.dataset.page); dlg.scrollTop = 0; dlg.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); }));
     };
