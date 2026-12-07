@@ -118,18 +118,19 @@
   }
 
   // multi-series lines with crosshair (FWCI, journal quartiles)
-  function lineChart(host, { labels, series, fmt = n2, ref = null, refLabel = '', yMin = 0, name, W = 400, H = 240, labelSeries = null }) {
+  function lineChart(host, { labels, series, fmt = n2, ref = null, refLabel = '', yMin = 0, name, W = 400, H = 240, labelSeries = null, step = null }) {
     const m = { t: 20, r: 54, b: 28, l: 52 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const all = series.flatMap(s => s.values).concat(ref != null ? [ref] : []);
-    const max = niceMax(Math.max(...all) * 1.08);
+    const max = step ? Math.max(step * 2, Math.ceil(Math.max(...all) * 1.08 / step) * step) : niceMax(Math.max(...all) * 1.08);   // step: 눈금 간격 고정(FWCI 1 → 평균 1이 눈금에 옴)
+    const nT = step ? Math.round((max - yMin) / step) : 4;
     const X = i => m.l + iw * (i + 0.5) / labels.length;   // 연도마다 같은 폭의 칸 가운데 → 양 끝 값이 축 끝에 붙지 않음(막대 차트와 같은 위치)
     const Y = v => m.t + ih - ih * (v - yMin) / (max - yMin);
     const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': name });
-    for (let i = 0; i <= 4; i++) {
-      const v = yMin + (max - yMin) * i / 4, y = Y(v);
+    for (let i = 0; i <= nT; i++) {
+      const v = yMin + (max - yMin) * i / nT, y = Y(v);
       svgEl('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, class: i ? 'grid' : 'base' }, svg);
-      const t = svgEl('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end' }, svg); t.textContent = fmt(v);
+      const t = svgEl('text', { x: m.l - 8, y: y + 4, 'text-anchor': 'end' }, svg); t.textContent = step ? v.toFixed(step >= 1 ? 0 : 1) : fmt(v);
     }
     if (ref != null) {
       svgEl('line', { x1: m.l, x2: W - m.r, y1: Y(ref), y2: Y(ref), stroke: 'var(--text-2)', 'stroke-width': 1, 'stroke-dasharray': '4 4' }, svg);
@@ -293,7 +294,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204q" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261204q" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207a" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261207a" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -423,7 +424,7 @@
   function mountWorld(d) {
     const w = d.world, L = d.years.map(String);
     columnChart($('#w-out'), { labels: L, values: w.outputByYear, name: '논문 수', W: 640, H: 280 });
-    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
+    lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1 });
     donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율', N: w.donutTop || 12 });   // 호마다 도넛에 따로 보일 분야 수(나머지는 Other)
     setupPaperList(d);
     const jq = w.journalQuartiles || {};
@@ -549,7 +550,7 @@
     for (const [p, e] of [['k', d.korea], ['y', d.yonsei]]) {
       if (!e) continue;
       columnChart($(`#${p}-out`), { labels: L, values: e.outputByYear, name: '논문 수', W: 640, H: 280 });
-      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280 });
+      lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1 });
     }
     setupEntityLists(d);
   }
