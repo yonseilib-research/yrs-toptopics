@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>YRS Top Topics 메일 포스터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  @font-face { font-family: "GmarketSans"; font-weight: 500; src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff") format("woff"); }
+  @font-face { font-family: "GmarketSans"; font-weight: 700; src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff"); }
+
+  /* 대량메일용 한 장 포스터: 사이트 한 호의 전체 내용을 요약. 폭 800px, 높이는 내용에 맞춤 */
+  :root {
+    --navy: #1f274d; --navy2: #2c3c7a; --green: #c5db91; --green-d: #5f8a1f;
+    --ink: #1a1f36; --ink2: #4a5068; --mute: #7a8099; --line: #e3e8f0; --soft: #f4f6fb;
+    --blue: #4472c4; --orange: #ed7d31; --up: #2a6a12; --down: #1757ac; --hl: #fdf0e6;
+    --gm: "GmarketSans", "Pretendard", sans-serif;
+    --pr: "Pretendard", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 800px; background: #fff; }
+  body { font-family: var(--pr); color: var(--ink); word-break: keep-all; position: relative; overflow: hidden; letter-spacing: -0.02em; }
+  body::after { content: ''; position: absolute; inset: 0; border: 1px solid #555; pointer-events: none; z-index: 99; }
+
+  /* 상단 '연구지원 서비스' 바: 히어로와 같은 남색 톤으로 이어지게 */
+  .topbar { position: relative; height: 60px; background: #141a36; color: #fff; border-bottom: 1px solid rgba(255,255,255,.10); }
+  .topbar b { position: absolute; left: 40px; top: 0; height: 60px; display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 700; letter-spacing: -0.03em; }
+  .topbar b::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .topbar .pill { position: absolute; top: 10px; height: 40px; width: 172px; border-radius: 20px; background: rgba(255,255,255,.07); border: 1px solid rgba(197,219,145,.55); color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .topbar .pill span + span { font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.7); }
+
+  /* 히어로 */
+  .hero { position: relative; overflow: hidden; padding: 34px 40px 62px; color: #fff;
+    background: radial-gradient(circle at 92% 18%, rgba(197,219,145,.28) 0 90px, transparent 91px),
+                radial-gradient(circle at 80% 105%, rgba(197,219,145,.16) 0 150px, transparent 151px),
+                linear-gradient(160deg, #141a36 0%, #22306a 50%, #2f4a8a 100%); }
+  .hero::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--green); }
+  .hero .logo { position: absolute; right: 30px; top: 26px; background: #fff; border-radius: 10px; padding: 7px 10px; }
+  .hero .logo img { display: block; height: 34px; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; color: var(--green); }
+  .kicker { font-size: 18px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; }
+  .hero h1 { margin-top: 8px; max-width: 690px; font-size: 38px; line-height: 1.16; font-weight: 800; letter-spacing: -0.035em; }
+  .chips { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .chip { height: 30px; padding: 0 14px; border-radius: 15px; display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 600; border: 1px solid rgba(255,255,255,.38); color: #fff; }
+  .chip.on { background: var(--green); border-color: var(--green); color: var(--navy); font-weight: 800; }
+  .hero h1 .chip.inl { height: 28px; margin-left: 12px; vertical-align: 0.32em; font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; }
+  body.compact .hero h1 .chip.inl { height: 26px; font-size: 12.5px; }
+
+  main { padding: 0 36px; }
+  /* 서비스 소개·선정기준 카드: 히어로에 살짝 겹침 */
+  .intro { position: relative; margin-top: -36px; background: #fff; border-radius: 16px; padding: 18px 22px; box-shadow: 0 6px 24px rgba(23,32,70,.13); border: 1px solid var(--line); display: grid; gap: 12px; }
+  .intro > div { display: flex; gap: 14px; align-items: flex-start; font-size: 14.5px; line-height: 1.6; color: var(--ink2); }
+  .intro > div + div { padding-top: 12px; border-top: 1px dashed var(--line); }
+  .intro b { flex: none; width: 82px; height: 26px; border-radius: 13px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .intro > div + div b { background: var(--green); color: var(--navy); }
+  /* 연구 토픽: 제목은 히어로에 있으니 설명만 */
+  .topic .box { margin-top: 12px; padding: 16px 20px; background: var(--soft); border-radius: 14px; display: flex; gap: 16px; align-items: center; }
+  .topic .tc { flex: none; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); text-align: center; }
+  .topic .tc small { display: block; font-size: 11px; color: var(--mute); font-weight: 600; }
+  .topic .tc b { display: block; font-size: 18px; font-weight: 800; color: var(--navy); }
+  .label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--green-d); letter-spacing: .02em; }
+  .label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green-d); }
+  .topic .t { font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; white-space: nowrap; }
+  .topic .d { margin-top: 4px; font-size: 14.5px; line-height: 1.6; color: var(--ink2); }
+
+  section { margin-top: 30px; }
+  .hd { display: flex; align-items: baseline; gap: 10px; padding-left: 13px; border-left: 4px solid var(--green-d); }
+  .hd h2 { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; white-space: nowrap; }
+  .hd small { font-size: 12px; color: var(--mute); font-weight: 500; }
+  .note { font-size: 11.5px; color: var(--mute); margin-top: 8px; line-height: 1.5; }
+
+  /* KPI */
+  .kpi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi div { background: var(--soft); border-radius: 12px; padding: 14px 10px 13px; text-align: center; }
+  .kpi dt { font-size: 12.5px; color: var(--mute); font-weight: 600; }
+  .kpi dd { margin-top: 5px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .kpi .pp { background: var(--navy); } .kpi .pp dt { color: var(--green); } .kpi .pp dd { color: #fff; }
+
+  .row { display: flex; gap: 14px; margin-top: 14px; }
+  .card { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 10px; }
+  .card h3 { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .card h3 small { font-size: 11.5px; color: var(--mute); font-weight: 500; margin-left: 4px; }
+  .card svg.chart { display: block; width: 100%; height: auto; }
+  svg text { font-family: var(--pr); }
+
+  table { border-collapse: collapse; width: 100%; font-family: var(--pr); }
+  th { background: var(--soft); color: var(--ink2); font-size: 12.5px; font-weight: 700; height: 30px; }
+  td { border-bottom: 1px solid var(--line); text-align: center; font-size: 13.5px; height: 25px; color: var(--ink); }
+  .ctry th, .ctry td { white-space: nowrap; }
+  .ctry tr.kr td { background: var(--hl); font-weight: 800; color: #b3541e; }
+  .t5 table { margin-top: 12px; }
+  .t5 th { font-size: 13px; height: 32px; }
+  .t5 td { font-size: 14px; height: 31px; }
+  .t5 td.no { font-weight: 800; color: var(--green-d); }
+  .t5 td.l { text-align: left; padding-left: 8px; white-space: nowrap; }
+
+  .cloud { margin-top: 14px; padding: 16px 18px 14px; background: var(--soft); border-radius: 14px; text-align: center; line-height: 1.28; }
+  .cloud span { display: inline-block; margin: 2px 7px; letter-spacing: -0.02em; white-space: nowrap; }
+  .cloud .up { color: var(--up); } .cloud .down { color: var(--down); }
+  .legend { font-size: 11.5px; color: var(--mute); text-align: right; margin-top: 6px; }
+  .legend b { font-weight: 800; } .legend .up { color: var(--up); } .legend .down { color: var(--down); }
+
+  .krc { display: flex; gap: 14px; margin-top: 14px; }
+  .kcard { flex: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .kcard h3 { font-size: 16px; font-weight: 800; padding: 11px 16px; color: #fff; background: var(--navy); }
+  .kcard.ys h3 { background: #1f4fa3; }
+  .kcard h3 small { font-size: 12px; font-weight: 500; color: var(--green); margin-left: 6px; }
+  .kcard dl { display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 20px 16px; }
+  .kcard dt { font-size: 12px; color: var(--mute); font-weight: 600; }
+  .kcard dd { font-size: 22px; font-weight: 800; color: var(--navy); margin-top: 1px; }
+
+  .cta { margin: 30px 0 24px; padding: 18px 22px; background: #f3f7ec; border: 1px solid #c5db91; border-radius: 14px; display: flex; align-items: center; gap: 18px; }
+  .cta .btn { flex: none; background: var(--navy); color: #fff; border-radius: 30px; padding: 15px 26px; font-family: var(--gm); font-size: 19px; font-weight: 700; letter-spacing: -0.03em; }
+  .cta .btn em { font-style: normal; color: #ffd86b; margin-left: 6px; }
+  .cta p { font-size: 13.5px; line-height: 1.55; color: #333; }
+  .cta p b { color: #111; }
+  .cta .url { font-size: 13.5px; color: #1757ac; text-decoration: underline; word-break: break-all; }
+
+  /* ?size=poster : 기존 포스터와 같은 800×1455 한 장에 맞춘 촘촘한 판 */
+  body.compact { height: 1455px; display: flex; flex-direction: column; }
+  body.compact main { flex: 1; display: flex; flex-direction: column; }
+  body.compact .cta { margin: auto 0 14px; padding: 11px 18px; }
+  body.compact .cta .btn { padding: 11px 20px; font-size: 17px; }
+  body.compact .cta p { font-size: 12.5px; line-height: 1.5; }
+  body.compact .topbar { height: 52px; }
+  body.compact .topbar b { height: 52px; font-size: 15.5px; }
+  body.compact .topbar .pill { top: 8px; height: 36px; }
+  body.compact .hero { padding: 34px 40px 62px; }
+  body.compact .hero .logo { top: 26px; padding: 5px 8px; }
+  body.compact .hero .logo img { height: 30px; }
+  body.compact .kicker { font-size: 17px; }
+  body.compact .hero h1 { margin-top: 10px; font-size: 36px; }
+  body.compact .chips { margin-top: 12px; }
+  body.compact .chip { height: 26px; font-size: 12.5px; }
+  body.compact .intro { margin-top: -30px; padding: 11px 18px; gap: 7px; }
+  body.compact .intro > div { font-size: 13px; line-height: 1.5; }
+  body.compact .intro > div + div { padding-top: 7px; }
+  body.compact .intro b { width: 76px; height: 22px; font-size: 11.5px; }
+  body.compact section { margin-top: 20px; }
+  body.compact .hd h2 { font-size: 17.5px; }
+  body.compact .topic .box { margin-top: 8px; padding: 9px 16px; }
+  body.compact .topic .tc { padding: 5px 10px; }
+  body.compact .topic .tc b { font-size: 16px; }
+  body.compact .topic .t { font-size: 15.5px; }
+  body.compact .topic .d { font-size: 12.8px; line-height: 1.5; margin-top: 2px; }
+  body.compact .kpi { margin-top: 8px; gap: 8px; }
+  body.compact .kpi div { padding: 8px 8px 8px; }
+  body.compact .kpi dt { font-size: 11.5px; }
+  body.compact .kpi dd { font-size: 19px; margin-top: 2px; }
+  body.compact .note { font-size: 10.5px; margin-top: 4px; }
+  body.compact .row { margin-top: 8px; gap: 10px; }
+  body.compact .card { padding: 9px 12px 4px; border-radius: 12px; }
+  body.compact .card h3 { font-size: 13px; margin-bottom: 0; }
+  body.compact th { font-size: 11.5px; height: 24px; }
+  body.compact td { font-size: 12.5px; height: 20.5px; }
+  body.compact .t5 table { margin-top: 8px; }
+  body.compact .t5 th { font-size: 12px; height: 25px; }
+  body.compact .t5 td { font-size: 13px; height: 24px; }
+  body.compact .foot { height: 42px; font-size: 15px; }
+  body.compact .foot div { height: 42px; }  .foot { position: relative; height: 46px; background: var(--navy); color: #fff; font-family: var(--gm); font-size: 16px; font-weight: 500; }
+  .foot div { position: absolute; top: 0; height: 46px; display: flex; align-items: center; gap: 11px; }
+  .foot svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.5; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>연구자를 위한 도서관의 맞춤형 연구지원 서비스</b>
+  <div class="pill" style="left:420px"><span>연구동향분석서비스</span><span>(전임교원 대상)</span></div>
+  <div class="pill" style="left:604px"><span>Research 911</span><span>(박사과정생 대상)</span></div>
+</div>
+
+<div class="hero">
+  <div class="logo"><img src="assets/library-logo.png" alt="연세대학교 학술문화처 도서관"></div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main>
+  <div class="intro">
+    <div><b>서비스 소개</b><span>Scopus 논문 데이터를 기반으로 연구분석플랫폼 SciVal에서 제공하는 전 세계 최상위 연구 토픽클러스터를 소개합니다. 연구토픽으로 최신 연구동향도 살펴보고 미래 연구가능성도 발견해보세요!</span></div>
+    <div><b>선정기준</b><span id="crit"></span></div>
+  </div>
+
+  <section class="topic">
+    <div class="hd"><h2>연구 토픽</h2></div>
+    <div class="box"><div class="tc"><small>Topic Cluster</small><b id="tcNo"></b></div><div style="min-width:0;flex:1"><p class="t" id="topicLine"></p><p class="d" id="topicDesc"></p></div></div>
+  </section>
+
+  <section>
+    <div class="hd"><h2 id="sumTitle"></h2><small id="extr"></small></div>
+    <dl class="kpi" id="kpi"></dl>
+    <p class="note">* Topic PP(Prominence Percentile): 각 Topic에 대한 영향력 지수를 나타내는 지표이며, 100%에 가까울수록 지속적으로 발전 가능한 분야로 판단함.</p>
+    <div class="row">
+      <div class="card"><h3>연도별 논문 수</h3><svg class="chart" id="outY"></svg></div>
+      <div class="card"><h3>연도별 FWCI<small>점선 = 전세계 평균(1)</small></h3><svg class="chart" id="fwciY"></svg></div>
+    </div>
+    <div class="row">
+      <div class="card" style="flex:0 0 384px;display:flex;flex-direction:column"><h3>학문분야별 논문비율</h3><svg class="chart" id="donut" viewBox="0 0 440 300" style="overflow:visible;margin:auto 0"></svg></div>
+      <div class="card ctry"><h3>주요 국가 (Top 10)</h3>
+        <table><colgroup><col style="width:33%"><col style="width:22%"><col style="width:16%"><col style="width:29%"></colgroup>
+          <thead><tr><th>국가명</th><th>논문 수</th><th>FWCI</th><th>인용 수</th></tr></thead><tbody id="ctry"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="t5">
+    <div class="hd"><h2>토픽클러스터 내 주요 토픽 (Top 5)</h2></div>
+    <table><colgroup><col style="width:52px"><col><col style="width:74px"><col style="width:56px"><col style="width:66px"></colgroup>
+      <thead><tr><th>순위</th><th>토픽명</th><th>논문 수</th><th>FWCI</th><th>PP</th></tr></thead><tbody id="top5"></tbody></table>
+    <p class="note" id="top5note"></p>
+  </section>
+
+  <section data-sec="kw">
+    <div class="hd"><h2>주요 연구 키워드</h2></div>
+    <div class="cloud" id="cloud"></div>
+    <p class="legend" id="kwLegend"></p>
+  </section>
+
+  <section data-sec="kr">
+    <div class="hd"><h2>국내 연구현황</h2></div>
+    <div class="krc" id="krCards"></div>
+  </section>
+
+  <div class="cta">
+    <div class="btn">전체 분석 결과 보기<em>▶</em></div>
+    <p>학술지 등급별 논문 수, Scopus Sources, 연세대학교 관련 토픽 등<br><b>더 자세한 분석 결과는 아래 페이지에서 확인하세요.</b><br><span class="url" id="url"></span></p>
+  </div>
+</main>
+
+<div class="foot">
+  <div style="left:42px"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h4.5v-6h4v6h4.5V10"/></svg>학술정보서비스팀</div>
+  <div style="left:336px"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4.5 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/><path d="M14.5 3.5a6 6 0 0 1 6 6M14.5 6.8a2.8 2.8 0 0 1 2.8 2.8"/></svg>02-2123-6350</div>
+  <div style="right:28px"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14"/><path d="M2.5 5.5 12 13l9.5-7.5"/></svg>research1@yonsei.ac.kr</div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+(async function () {
+  const KO = (window.YRS && YRS.COUNTRY_KO) || {};
+  const n0 = v => Number(v).toLocaleString('en-US');
+  const ex = v => String(Number(Number(v).toFixed(2)));
+  const no = Number(new URLSearchParams(location.search).get('no')) || 5;
+  const COMPACT = new URLSearchParams(location.search).get('size') === 'poster';
+  if (COMPACT) document.body.classList.add('compact');
+  const d = await (await fetch(`data/issue-${String(no).padStart(2, '0')}.json`, { cache: 'no-cache' })).json();
+  const w = d.world, P = `${d.period.from}-${d.period.to}`;
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (parent, tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; parent.appendChild(e); return e; };
+
+  $('kicker').textContent = `SciVal을 활용한 최신 연구토픽서비스(${d.issue})`;
+  $('title').textContent = d.title;
+  /* Topic Cluster 표시는 제목 끝(Applications 오른쪽)에 붙임 */
+  $('title').insertAdjacentHTML('beforeend', `<span class="chip on inl">Topic Cluster ${d.tc}</span>`);
+  $('chips').remove();
+  $('extr').textContent = `(SciVal 자료 추출일: ${d.extracted.replace(/-/g, '.')}.)`;
+  $('crit').textContent = `최근 5년간(${P}) Scopus 등재 논문 중 상위 1% Topic Cluster를 선정하여 분석`;
+  $('tcNo').textContent = d.tc;
+  $('topicLine').textContent = d.title;
+  $('topicDesc').textContent = d.description || '';
+  $('sumTitle').textContent = `최근 5년간(${P}) 전세계 연구현황`;
+  $('kpi').innerHTML = [['논문 수', n0(w.output)], ['FWCI', w.fwci.toFixed(2)], ['인용 수', n0(w.citations)], ['국제협력 논문 수', n0(w.intlCollab)], ['Topic PP*', Number(w.pp).toFixed(3), 'pp']]
+    .map(([k, v, c]) => `<div class="${c || ''}"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('url').textContent = `https://yonseilib-research.github.io/yrs-toptopics/no.${d.issue}/`;
+
+  /* ---- 연도별 논문 수 (막대) / FWCI (꺾은선) ---- */
+  const Ls = d.years;
+  const CH = COMPACT ? 170 : 180;
+  ['outY', 'fwciY'].forEach(id => $(id).setAttribute('viewBox', `0 0 330 ${CH}`));
+  const axis = (G, max, step, m, W, H, fmt) => {
+    const Y = v => m.t + (H - m.t - m.b) * (1 - v / max);
+    for (let v = 0; v <= max + 1e-9; v += step) {
+      mk(G, 'line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: '#e8ebf2', 'stroke-width': 1 });
+      mk(G, 'text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: '#7a8099' }, fmt(v));
+    }
+    return Y;
+  };
+  {
+    const G = $('outY'), W = 330, H = CH, m = { l: 48, r: 4, t: 22, b: 24 };
+    const vmax = Math.max(...w.outputByYear), step = vmax > 12000 ? 5000 : vmax > 6000 ? 2000 : 1000, max = Math.ceil(vmax * 1.12 / step) * step;
+    const Y = axis(G, max, step, m, W, H, v => n0(v));
+    const cw = (W - m.l - m.r) / Ls.length;
+    w.outputByYear.forEach((v, i) => {
+      const x = m.l + cw * i + cw * 0.24, bw = cw * 0.52;
+      mk(G, 'rect', { x, y: Y(v), width: bw, height: Y(0) - Y(v), fill: i === Ls.length - 1 ? '#1f274d' : '#4472c4', rx: 3 });
+      mk(G, 'text', { x: x + bw / 2, y: Y(v) - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#1a1f36' }, n0(v));
+      mk(G, 'text', { x: x + bw / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12, fill: '#4a5068' }, Ls[i]);
+    });
+  }
+  {
+    const G = $('fwciY'), W = 330, H = CH, m = { l: 30, r: 8, t: 22, b: 24 };
+    const max = Math.max(5, Math.ceil(Math.max(...w.fwciByYear)));
+    const Y = axis(G, max, 1, m, W, H, v => v.toFixed(0));
+    mk(G, 'line', { x1: m.l, x2: W - m.r, y1: Y(1), y2: Y(1), stroke: '#c0392b', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' });
+    const cw = (W - m.l - m.r) / Ls.length, X = i => m.l + cw * (i + 0.5);
+    mk(G, 'polyline', { points: w.fwciByYear.map((v, i) => `${X(i)},${Y(v)}`).join(' '), fill: 'none', stroke: '#ed7d31', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+    w.fwciByYear.forEach((v, i) => {
+      mk(G, 'circle', { cx: X(i), cy: Y(v), r: 4.6, fill: '#fff', stroke: '#ed7d31', 'stroke-width': 2.6 });
+      mk(G, 'text', { x: X(i), y: Y(v) - 10, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#1a1f36' }, v.toFixed(2));
+      mk(G, 'text', { x: X(i), y: H - 6, 'text-anchor': 'middle', 'font-size': 12, fill: '#4a5068' }, Ls[i]);
+    });
+  }
+
+  /* ---- 학문분야 도넛 ---- */
+  const XL = ['#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47', '#264478', '#9e480e', '#636363', '#997300', '#255e91', '#43682b'];
+  const N = w.donutTop || 12;
+  const top = w.subjects.slice(0, N);
+  const other = w.subjects.slice(N).reduce((a, s) => a + s.output, 0);
+  const sl = top.map((s, i) => ({ text: `${s.name} (${s.share.toFixed(1)}%)`, v: s.output, c: XL[i] }));
+  if (other > 0) sl.push({ text: 'Other', v: other, c: '#698ed0', other: true });
+  const tot = sl.reduce((a, s) => a + s.v, 0);
+  const g = $('donut'), cx = 244, cy = 148, R = 100, r = 74, BOTTOM = 294, TOP = 4;
+  const pt = (rad, ang) => [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+  const RL = R + 18, FS = 13.4, LH = 16;
+  const mctx = document.createElement('canvas').getContext('2d');
+  mctx.font = `${FS}px Pretendard, "Malgun Gothic", sans-serif`;
+  const wrap = (t, right) => {
+    const AV = right ? 440 - cx - RL - 8 : cx - R - 26 + 30;
+    if (mctx.measureText(t).width <= AV) return [t];
+    const ws = t.split(' ');
+    for (let k = ws.length - 2; k > 0; k--) { const p = ws.slice(0, k).join(' '), q = ws.slice(k).join(' '); if (mctx.measureText(p).width <= AV && mctx.measureText(q).width <= AV) return [p, q]; }
+    const out = [];
+    ws.forEach(x => { const c = out.length ? out[out.length - 1] + ' ' + x : x; if (out.length && mctx.measureText(c).width <= AV) out[out.length - 1] = c; else out.push(x); });
+    return out;
+  };
+  let a = -Math.PI / 2;
+  sl.forEach(s => { s.a0 = a; a += 2 * Math.PI * s.v / tot; s.a1 = a; s.mid = (s.a0 + s.a1) / 2; });
+  sl.forEach(s => { s.right = Math.cos(s.mid) >= 0; s.y0 = s.y = cy + RL * Math.sin(s.mid); s.lines = wrap(s.text, s.right); });
+  for (const side of [true, false]) {
+    const L = sl.filter(s => s.right === side).sort((p, q) => p.y0 - q.y0);
+    const hh = s => LH * s.lines.length + 1;
+    const place = b => { let off = 0, sum = 0; b.items.forEach(s => { sum += s.y0 - off - hh(s) / 2; off += hh(s); }); b.h = off; b.top = Math.min(Math.max(sum / b.items.length, TOP), BOTTOM - b.h); };
+    const B = L.map(s => ({ items: [s] })); B.forEach(place);
+    for (let i = 1; i < B.length; i++) if (B[i].top < B[i - 1].top + B[i - 1].h) { B[i - 1].items.push(...B[i].items); B.splice(i, 1); place(B[i - 1]); i = 0; }
+    B.forEach(b => { let off = b.top; b.items.forEach(s => { s.y = off + hh(s) / 2; off += hh(s); }); });
+  }
+  sl.forEach(s => {
+    const big = s.a1 - s.a0 > Math.PI ? 1 : 0, [x0, y0] = pt(R, s.a0), [x1, y1] = pt(R, s.a1), [x2, y2] = pt(r, s.a1), [x3, y3] = pt(r, s.a0);
+    mk(g, 'path', { d: `M${x0},${y0}A${R},${R} 0 ${big} 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 ${big} 0 ${x3},${y3}Z`, fill: s.c, stroke: '#fff', 'stroke-width': 2 });
+  });
+  sl.forEach(s => {
+    const [ex0, ey0] = pt(R, s.mid), [kx, ky] = pt(R + 7, s.mid);
+    const dy = s.y - cy, dx = Math.max(40, Math.sqrt(Math.max(0, RL * RL - dy * dy)));
+    const lx = s.right ? cx + dx : cx - dx, tx = s.right ? lx + 3 : lx - 3;
+    mk(g, 'polyline', { points: `${ex0},${ey0} ${kx},${ky} ${lx},${s.y}`, fill: 'none', stroke: '#b5bac8', 'stroke-width': 0.9 });
+    const t = mk(g, 'text', { x: tx, y: s.y - LH * (s.lines.length - 1) / 2 + 4, 'font-size': FS, 'text-anchor': s.right ? 'start' : 'end', fill: '#4a5068' });
+    s.lines.forEach((ln, i) => mk(t, 'tspan', { x: tx, dy: i ? LH : 0 }, ln));
+  });
+
+  /* ---- 국가 ---- */
+  const kr = w.koreaRow;
+  const rows = w.countries.slice(0, 10).concat(kr && kr.rank > 10 ? [kr] : []);
+  $('ctry').innerHTML = rows.map(c => `<tr class="${c.name === 'South Korea' ? 'kr' : ''}"><td>${KO[c.name] || c.name}</td><td>${n0(c.output)}</td><td>${ex(c.fwci)}</td><td>${n0(c.citations)}</td></tr>`).join('');
+
+  /* ---- Top 5 토픽 ---- */
+  $('top5').innerHTML = w.topics.slice(0, 5).map((t, i) => `<tr><td class="no">${i + 1}</td><td class="l">${t.name}</td><td>${n0(t.output)}</td><td>${ex(t.fwci)}</td><td>${Number(t.pp).toFixed(3)}</td></tr>`).join('');
+  const eun = /[0136-8]$/.test(d.tc) ? '은' : '는';
+  $('top5note').textContent = `* Topic Cluster ${d.tc}${eun} 총 ${w.topicCount}개의 토픽으로 구성되어 있으며, 위 토픽은 ${d.tc}에 포함된 상위 5개 토픽 리스트(논문 수 기준).`;
+
+  /* ---- 키워드 ---- */
+  const kws = w.keyphrases.slice(0, 24);
+  const order = [];
+  kws.forEach((k, i) => (i % 2 ? order.push(k) : order.unshift(k)));
+  $('cloud').innerHTML = order.map(k => {
+    const rank = kws.indexOf(k), fs = Math.round(27 - 15 * Math.pow(rank / (kws.length - 1), 0.7));
+    const cls = k.growth > 0 ? 'up' : k.growth < 0 ? 'down' : '';
+    return `<span class="${cls}" style="font-size:${fs}px;font-weight:${rank < 6 ? 800 : 500}">${k.name}</span>`;
+  }).join('');
+  $('kwLegend').innerHTML = `글자 크기 = 주제 관련성 · <b class="up">초록</b> = 출현 빈도 증가 · <b class="down">파랑</b> = 감소 (${d.period.to} vs. ${d.period.from})`;
+
+  /* ---- 국내 ---- */
+  const card = (cls, name, sub, o) => `<div class="kcard ${cls}"><h3>${name}${sub ? `<small>${sub}</small>` : ''}</h3><dl>
+    <div><dt>논문 수</dt><dd>${n0(o.output)}</dd></div><div><dt>FWCI</dt><dd>${o.fwci.toFixed(2)}</dd></div>
+    <div><dt>인용 수</dt><dd>${n0(o.citations)}</dd></div><div><dt>상위 10% 피인용 논문 비율</dt><dd>${o.top10Pct.toFixed(1)}%</dd></div></dl></div>`;
+  const k = d.korea, y = d.yonsei;
+  $('krCards').innerHTML = k ? card('', '대한민국', k.rank ? `논문 수 세계 ${k.rank}위` : '', k) : '';
+
+  /* ?hide=kw,kr 로 키워드·국내 연구현황을 뺀 판 */
+  (new URLSearchParams(location.search).get('hide') || '').split(',').filter(Boolean).forEach(s => document.querySelectorAll(`[data-sec="${s}"]`).forEach(e => e.remove()));
+  await document.fonts.ready;
+  const h1 = $('title'), lh = () => parseFloat(getComputedStyle(h1).fontSize) * 1.16;
+  for (let fs = 38; fs > 26 && h1.offsetHeight > lh() * 2 + 2; fs -= 1) h1.style.fontSize = fs - 1 + 'px';
+  const fit = (el, max, min) => { for (let fs = max; fs > min && el.scrollWidth > el.clientWidth + 1; fs -= 0.5) el.style.fontSize = fs - 0.5 + 'px'; };
+  fit($('topicLine'), 17, 12);
+  document.querySelectorAll('.t5 td.l').forEach(td => fit(td, 14, 11));
+  document.body.dataset.ready = '1';
+  document.body.dataset.h = Math.ceil(document.body.getBoundingClientRect().height);
+})();
+</script>
+</body>
+</html>
