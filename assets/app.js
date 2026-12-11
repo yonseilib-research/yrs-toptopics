@@ -265,7 +265,7 @@
   }
   const topicCols = [
     { h: '순위', cls: 'c', v: r => r._i },
-    { h: '토픽명', html: r => `${esc(r.name)} <span class="muted">(${esc(r.id)})</span>` },
+    { h: '토픽명', html: r => `<button type="button" class="tlink" data-topic="${esc(r.id)}">${esc(r.name).replace(/(\S+)$/, '<span class="nw">$1</span>')}</button> <span class="muted">(${esc(r.id)})</span>` },
     { h: '논문 수', cls: 'c num', v: r => n0(r.output) },
     { h: 'FWCI', cls: 'c num', v: r => n2(r.fwci) },
     { h: 'PP', cls: 'c num', v: r => r.pp == null ? '–' : Number(r.pp).toFixed(3) }
@@ -295,7 +295,7 @@
             </ul></li>
         </ol>
         <figure class="poster">
-          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261208b" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261208b" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
+          <a href="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261211f" target="_blank" rel="noopener"><img src="${ROOT}posters/YRS_TopTopics_${String(d.issue).padStart(2, '0')}.png?v=20261211f" width="800" height="1455" loading="lazy" alt="최신 연구토픽서비스(${d.issue}) ${esc(name)} 요약 포스터" onerror="this.closest('figure').remove()"></a>
         </figure>`],
       ['cluster', 'SciVal Topic Cluster', `
         <p class="lead"><b>토픽 및 토픽 클러스터는 어떻게 생성되나요?</b></p>
@@ -429,6 +429,7 @@
     lineChart($('#w-fwci'), { labels: L, series: [{ name: 'FWCI', values: w.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMax: 5 });
     donutChart($('#w-subj'), { subjects: w.subjects, name: '학문분야별 논문 비율', N: w.donutTop || 12 });   // 호마다 도넛에 따로 보일 분야 수(나머지는 Other)
     setupPaperList(d);
+    setupTopicSummaries(d);
     const jq = w.journalQuartiles || {};
     const qs = ['Q1', 'Q2', 'Q3', 'Q4'].filter(q => jq[q]);
     const qColors = { Q1: 'var(--series-1)', Q2: 'var(--series-2)', Q3: 'var(--series-3)', Q4: 'var(--series-4)' };
@@ -555,6 +556,35 @@
       lineChart($(`#${p}-fwci`), { labels: L, series: [{ name: 'FWCI', values: e.fwciByYear, color: 'var(--series-1)' }], ref: 1, refLabel: '평균 1', name: '연도별 FWCI', W: 640, H: 280, step: 1, yMax: 5 });
     }
     setupEntityLists(d);
+    setupTopicSummaries(d);
+  }
+
+  // 토픽명 → SciVal Topic Summary(한국어) 창(data/issue-NN-topic-summaries.json). 설명이 없는 토픽은 이름만
+  function setupTopicSummaries(d) {
+    const btns = document.querySelectorAll('.tlink[data-topic]');
+    if (!btns.length) return;
+    const S = setupTopicSummaries;
+    S.data = S.data || fetch(`${ROOT}data/issue-${String(d.issue).padStart(2, '0')}-topic-summaries.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    S.data.then(p => btns.forEach(b => { if (!(p && p.topics[b.dataset.topic])) b.replaceWith(document.createTextNode(b.textContent)); }));
+    if (S.done) return;
+    S.done = true;
+    // 누르면 그 행 바로 아래에 설명이 펼쳐지고, 다시 누르면 접힘
+    document.addEventListener('click', async e => {
+      const b = e.target.closest('.tlink[data-topic]');
+      if (!b) return;
+      const tr = b.closest('tr');
+      const open = tr.nextElementSibling && tr.nextElementSibling.classList.contains('tsum-row');
+      if (open) { tr.nextElementSibling.remove(); b.setAttribute('aria-expanded', 'false'); tr.classList.remove('tsum-open'); return; }
+      const p = await S.data;
+      const t = p && p.topics[b.dataset.topic];
+      if (!t) return;
+      tr.insertAdjacentHTML('afterend', `<tr class="tsum-row"><td colspan="${tr.cells.length}"><div class="tsum">
+        <h4>Summary</h4><p>${esc(t.summary)}</p>
+        ${t.points && t.points.length ? `<h4>주요 연구 내용</h4><ul>${t.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        <p class="note">* 출처: SciVal Topic Summary(Beta, 생성형 AI 요약)를 한국어로 옮긴 내용입니다.</p></div></td></tr>`);
+      b.setAttribute('aria-expanded', 'true');
+      tr.classList.add('tsum-open');
+    });
   }
 
   // 국내·연세대 Summary의 논문 수 → 전체 논문 목록(data/issue-NN-korea|yonsei-papers.json, tools/extract-yonsei-papers.ps1로 생성)
